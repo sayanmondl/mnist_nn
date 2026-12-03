@@ -16,7 +16,6 @@ def evaluate(model: DigitMLP, loader):
         for images, labels in loader:
             preds = model.forward(images).argmax(dim=1)
             correct += (preds == labels).sum().item()
-            # print(labels.size(0))
             total += labels.size(0)
 
     return correct / total
@@ -34,7 +33,7 @@ def main():
     train_loader = DataLoader(dataset=train_dataset, batch_size=128, shuffle=True)
     test_loader = DataLoader(dataset=test_dataset, batch_size=1000, shuffle=False)
 
-    epochs = 10
+    epochs = 20
     for i in range(epochs):
         model.train()
         running_loss = 0.0

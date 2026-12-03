@@ -43,7 +43,7 @@ def image_preprocessing(image_path) -> torch.Tensor:
         diff = arr - bg
 
     diff = np.clip(diff, 0, None)  # Remove negative intensities
-    if diff.max() < 15:
+    if diff.max() < 30:
         raise ValueError("No digit found in the image.")
 
     diff = np.clip(diff / np.percentile(diff, 99.5) * 255, 0, 255)  # Contrast Stretching
